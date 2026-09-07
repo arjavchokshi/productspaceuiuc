@@ -8,9 +8,13 @@ const NAV_LINKS = [
   { label: "home", href: "/" },
   { label: "fellowship", href: "/fellowship" },
   { label: "projects", href: "/projects" },
-  { label: "hackathon", href: "/hackathon" },
+  // Hackathon lives on its own site; open it in a new tab.
+  { label: "hackathon", href: "https://productspacehackathon.com", external: true },
   { label: "mission", href: "/about" },
 ];
+
+const externalProps = (link: { external?: boolean }) =>
+  link.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 const navLinkVariant = (i: number) => ({
   hidden: { opacity: 0, y: -20 },
@@ -73,6 +77,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
+              {...externalProps(link)}
               className="text-sm font-bold tracking-tight text-black hover:text-violet-700 transition-colors duration-300"
             >
               {link.label}
@@ -134,6 +139,7 @@ export default function Navbar() {
               >
                 <Link
                   href={link.href}
+                  {...externalProps(link)}
                   onClick={closeMenu}
                   className="block py-4 text-2xl font-bold tracking-tight text-black hover:text-violet-700 transition-colors"
                 >
