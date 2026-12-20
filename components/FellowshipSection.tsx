@@ -3,38 +3,34 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import gsap from "gsap";
 import RollingText from "@/components/RollingText";
 import "./FellowshipSection.css";
 
 export default function FellowshipSection() {
   const [missionLinkHovered, setMissionLinkHovered] = useState(false);
+  const marqueeContainerRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const [marqueeInView, setMarqueeInView] = useState(false);
 
   useEffect(() => {
-    if (!marqueeRef.current) return;
-    const ctx = gsap.context(() => {
-      tweenRef.current = gsap.to(marqueeRef.current, {
-        x: "-50%",
-        duration: 45,
-        ease: "none",
-        repeat: -1,
-      });
-    });
-    return () => ctx.revert();
+    const el = marqueeContainerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setMarqueeInView(entry.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const handleMarqueeEnter = () => {
-    if (tweenRef.current) {
-      gsap.to(tweenRef.current, { timeScale: 0.35, duration: 0.5, ease: "power2.out" });
-    }
+    const anim = marqueeRef.current?.getAnimations()[0];
+    if (anim) anim.updatePlaybackRate(0.35);
   };
 
   const handleMarqueeLeave = () => {
-    if (tweenRef.current) {
-      gsap.to(tweenRef.current, { timeScale: 1, duration: 0.5, ease: "power2.out" });
-    }
+    const anim = marqueeRef.current?.getAnimations()[0];
+    if (anim) anim.updatePlaybackRate(1);
   };
 
   return (
@@ -126,7 +122,7 @@ export default function FellowshipSection() {
                 fill
                 className="object-cover"
                 style={{ objectPosition: "55% center" }}
-                sizes="(max-width: 768px) 100vw, 55vw"
+                sizes="(max-width: 768px) 100vw, 600px"
               />
             </div>
           </motion.div>
@@ -135,40 +131,25 @@ export default function FellowshipSection() {
 
       {/* Giant scrolling text */}
       <div
-        className="mt-16 md:mt-24 overflow-hidden"
+        ref={marqueeContainerRef}
+        className={`mt-16 md:mt-24 overflow-hidden ${marqueeInView ? "" : "marquee-paused"}`}
         onMouseEnter={handleMarqueeEnter}
         onMouseLeave={handleMarqueeLeave}
       >
         <div className="marquee-track">
           <div ref={marqueeRef} className="marquee-inner">
-          <div className="marquee-content">
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep" aria-hidden>●</span>
-          </div>
-          <div className="marquee-content" aria-hidden>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-            <span className="marquee-text">ALL MAJORS WELCOME</span>
-            <span className="marquee-sep">●</span>
-          </div>
+            <div className="marquee-content">
+              <span className="marquee-text">ALL MAJORS WELCOME</span>
+              <span className="marquee-sep" aria-hidden>●</span>
+              <span className="marquee-text">ALL MAJORS WELCOME</span>
+              <span className="marquee-sep" aria-hidden>●</span>
+            </div>
+            <div className="marquee-content" aria-hidden>
+              <span className="marquee-text">ALL MAJORS WELCOME</span>
+              <span className="marquee-sep">●</span>
+              <span className="marquee-text">ALL MAJORS WELCOME</span>
+              <span className="marquee-sep">●</span>
+            </div>
           </div>
         </div>
       </div>

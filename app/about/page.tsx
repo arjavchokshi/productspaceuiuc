@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Footer from "@/components/Footer";
@@ -110,52 +110,65 @@ function ScrollFillWord({
   );
 }
 
-function ScrollFillSection() {
+function DesktopScrollFillSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  // Three paragraphs fill in sequentially: 0–0.4, 0.4–0.6, 0.6–1.0
+  // Three paragraphs fill in sequentially: 0–0.35, 0.35–0.55, 0.55–0.9
   return (
-    <>
-      {/* ── Desktop: sticky + tall scroll runway ── */}
-      <div
-        ref={sectionRef}
-        className="relative bg-[#e5e3e0] hidden md:block"
-        style={{ height: "300vh" }}
-      >
-        <div className="sticky top-0 h-screen flex items-center">
-          <div className="max-w-5xl mx-auto px-6 md:px-10 space-y-10">
-            <ScrollFillText
-              text="Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action."
-              className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
-              progress={scrollYProgress}
-              rangeStart={0}
-              rangeEnd={0.35}
-            />
-            <ScrollFillText
-              text="Product Space exists to build those people."
-              className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
-              progress={scrollYProgress}
-              rangeStart={0.35}
-              rangeEnd={0.55}
-            />
-            <ScrollFillText
-              text="Our mission is to cultivate the next generation of product leaders by teaching product strategy and giving students a place to practice product management, product marketing, and product design."
-              className="text-3xl tracking-tight text-black leading-snug"
-              progress={scrollYProgress}
-              rangeStart={0.55}
-              rangeEnd={0.9}
-            />
-          </div>
+    <div
+      ref={sectionRef}
+      className="relative bg-[#e5e3e0]"
+      style={{ height: "300vh" }}
+    >
+      <div className="sticky top-0 h-screen flex items-center">
+        <div className="max-w-5xl mx-auto px-6 md:px-10 space-y-10">
+          <ScrollFillText
+            text="Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action."
+            className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
+            progress={scrollYProgress}
+            rangeStart={0}
+            rangeEnd={0.35}
+          />
+          <ScrollFillText
+            text="Product Space exists to build those people."
+            className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
+            progress={scrollYProgress}
+            rangeStart={0.35}
+            rangeEnd={0.55}
+          />
+          <ScrollFillText
+            text="Our mission is to cultivate the next generation of product leaders by teaching product strategy and giving students a place to practice product management, product marketing, and product design."
+            className="text-3xl tracking-tight text-black leading-snug"
+            progress={scrollYProgress}
+            rangeStart={0.55}
+            rangeEnd={0.9}
+          />
         </div>
       </div>
+    </div>
+  );
+}
 
-      {/* ── Mobile: scroll fill without sticky ── */}
-      <MobileScrollFillSection />
-    </>
+function ScrollFillSection() {
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)");
+    setIsDesktop(mql.matches);
+    const onChange = () => setIsDesktop(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  if (isDesktop === true) return <DesktopScrollFillSection />;
+  if (isDesktop === false) return <MobileScrollFillSection />;
+
+  return (
+    <div className="bg-[#e5e3e0] h-screen md:h-[300vh]" aria-hidden />
   );
 }
 
@@ -167,7 +180,7 @@ function MobileScrollFillSection() {
   });
 
   return (
-    <div ref={ref} className="bg-[#e5e3e0] py-16 px-6 md:hidden space-y-8">
+    <div ref={ref} className="bg-[#e5e3e0] py-16 px-6 space-y-8">
       <ScrollFillText
         text="Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action."
               className="text-2xl tracking-tight text-black leading-tight"
@@ -215,7 +228,7 @@ function WhyWeExistSection() {
             <div className="sticky top-[25vh] h-[50vh] flex items-center justify-center">
               <motion.div
                 style={{ scale, opacity: circleOpacity }}
-                className="w-[400px] h-[400px] rounded-full bg-violet-700"
+                className="w-[400px] h-[400px] rounded-full bg-violet-700 will-change-transform"
               />
             </div>
           </div>

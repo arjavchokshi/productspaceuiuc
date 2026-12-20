@@ -4,12 +4,28 @@
   width: 100%;
   overflow: hidden;
   user-select: none;
+  contain: layout style paint;
 }
 
 .marquee-inner {
   display: flex;
   flex-shrink: 0;
   width: max-content;
+  will-change: transform;
+  animation: fellowship-marquee 15s linear infinite;
+}
+
+.marquee-paused .marquee-inner {
+  animation-play-state: paused;
+}
+
+@keyframes fellowship-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .marquee-content {
@@ -32,4 +48,3 @@
   color: #6d28d9;
   margin: 0 0.2em;
 }
-

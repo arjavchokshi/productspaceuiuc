@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import gsap from "gsap";
 import Footer from "@/components/Footer";
 import RollingText from "@/components/RollingText";
 
@@ -63,30 +62,29 @@ const CLIENT_LOGOS = [
 ];
 
 function ClientCarousel() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (!trackRef.current) return;
-    const ctx = gsap.context(() => {
-      tweenRef.current = gsap.to(trackRef.current, {
-        x: "-50%",
-        duration: 20,
-        ease: "none",
-        repeat: -1,
-      });
-    });
-    return () => ctx.revert();
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const handleEnter = () => {
-    if (tweenRef.current)
-      gsap.to(tweenRef.current, { timeScale: 0.3, duration: 0.5, ease: "power2.out" });
+    const anim = trackRef.current?.getAnimations()[0];
+    if (anim) anim.updatePlaybackRate(0.3);
   };
 
   const handleLeave = () => {
-    if (tweenRef.current)
-      gsap.to(tweenRef.current, { timeScale: 1, duration: 0.5, ease: "power2.out" });
+    const anim = trackRef.current?.getAnimations()[0];
+    if (anim) anim.updatePlaybackRate(1);
   };
 
   // Duplicate logos for seamless loop
@@ -94,6 +92,7 @@ function ClientCarousel() {
 
   return (
     <div
+      ref={containerRef}
       className="overflow-hidden relative"
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -102,7 +101,14 @@ function ClientCarousel() {
         WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
       }}
     >
-      <div ref={trackRef} className="flex gap-16 w-max">
+      <div
+        ref={trackRef}
+        className="flex gap-16 w-max will-change-transform"
+        style={{
+          animation: "client-marquee 20s linear infinite",
+          animationPlayState: inView ? "running" : "paused",
+        }}
+      >
         {logos.map((client, i) => (
           <div
             key={`${client.name}-${i}`}
@@ -111,6 +117,8 @@ function ClientCarousel() {
             <img
               src={`/logos/client_logos/${client.file}`}
               alt={client.name}
+              loading="lazy"
+              decoding="async"
               className="h-12 md:h-14 w-auto object-contain"
             />
           </div>

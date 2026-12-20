@@ -1,92 +1,69 @@
 "use client";
 
-import { motion, type Transition } from "framer-motion";
 import * as React from "react";
-
-const ENTRY_ANIMATION = {
-  initial: { rotateX: 0 },
-  animate: { rotateX: 90 },
-};
-
-const EXIT_ANIMATION = {
-  initial: { rotateX: 90 },
-  animate: { rotateX: 0 },
-};
-
-const NO_TRANSITION = { duration: 0 };
 
 const formatCharacter = (char: string) => (char === " " ? "\u00A0" : char);
 
 type RollingTextProps = Omit<React.ComponentProps<"span">, "children"> & {
-  transition?: Transition;
+  transition?: {
+    duration?: number;
+    delay?: number;
+    ease?: string;
+  };
   text: string;
   animate: boolean;
 };
 
 function RollingText({
-  transition = { duration: 0.3, delay: 0.05, ease: "easeOut" },
+  transition = { duration: 0.25, delay: 0.03, ease: "ease-out" },
   text,
   animate,
+  className = "",
   ...props
 }: RollingTextProps) {
   const characters = React.useMemo(() => text.split(""), [text]);
-  const delayPerLetter = transition?.delay ?? 0.05;
-  const baseDelay = (idx: number) => idx * delayPerLetter;
+  const durationSec = transition?.duration ?? 0.25;
+  const delayPerLetter = transition?.delay ?? 0.03;
 
   return (
     <span
       data-slot="rolling-text"
-      className="inline-flex"
-      style={{ perspective: 9999999 }}
-      {...(props as React.HTMLAttributes<HTMLSpanElement>)}
+      className={`inline-flex ${className}`.trim()}
+      {...props}
     >
-      {characters.map((char, idx) => (
-        <span
-          aria-hidden="true"
-          className="relative inline-block w-auto"
-          key={idx}
-          style={{
-            transformStyle: "preserve-3d",
-            perspective: 9999999,
-          }}
-        >
-          <motion.span
-            animate={animate ? ENTRY_ANIMATION.animate : ENTRY_ANIMATION.initial}
-            className="absolute inline-block left-0 top-0 whitespace-nowrap"
-            initial={false}
-            style={{
-              backfaceVisibility: "hidden",
-              transformOrigin: "50% 25%",
-            }}
-            transition={
-              animate
-                ? { ...transition, delay: baseDelay(idx) }
-                : NO_TRANSITION
-            }
+      {characters.map((char, idx) => {
+        const delayMs = Math.round(idx * delayPerLetter * 1000);
+        const transitionStyle = animate
+          ? `transform ${durationSec}s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delayMs}ms`
+          : "none";
+
+        return (
+          <span
+            aria-hidden="true"
+            key={idx}
+            className="relative inline-block overflow-hidden align-top leading-[1.2]"
           >
-            {formatCharacter(char)}
-          </motion.span>
-          <motion.span
-            animate={animate ? EXIT_ANIMATION.animate : EXIT_ANIMATION.initial}
-            className="absolute inline-block left-0 top-0 whitespace-nowrap"
-            initial={false}
-            style={{
-              backfaceVisibility: "hidden",
-              transformOrigin: "50% 100%",
-            }}
-            transition={
-              animate
-                ? { ...transition, delay: baseDelay(idx) + 0.12 }
-                : NO_TRANSITION
-            }
-          >
-            {formatCharacter(char)}
-          </motion.span>
-          <span className="invisible" aria-hidden="true">
-            {formatCharacter(char)}
+            <span
+              className="inline-block"
+              style={{
+                transform: animate ? "translateY(-100%)" : "translateY(0%)",
+                transition: transitionStyle,
+              }}
+            >
+              {formatCharacter(char)}
+            </span>
+            <span
+              className="absolute left-0 top-0 inline-block"
+              style={{
+                transform: animate ? "translateY(0%)" : "translateY(100%)",
+                transition: transitionStyle,
+              }}
+            >
+              {formatCharacter(char)}
+            </span>
           </span>
-        </span>
-      ))}
+        );
+      })}
       <span className="sr-only">{text}</span>
     </span>
   );

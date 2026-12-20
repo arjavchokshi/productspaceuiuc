@@ -4,7 +4,8 @@
 }
 
 .scroll-stack-sticky {
-  /* sticky element — no extra padding or margin */
+  transform: translateZ(0);
+  contain: layout style;
 }
 
 .scroll-stack-card {

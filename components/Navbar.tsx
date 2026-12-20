@@ -32,17 +32,24 @@ const navLinkVariant = (i: number) => ({
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [navVisible, setNavVisible] = useState(true);
+  const navRef = useRef<HTMLElement | null>(null);
+  const isHiddenRef = useRef(false);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setNavVisible(false);
+      if (!isHiddenRef.current && navRef.current) {
+        isHiddenRef.current = true;
+        navRef.current.style.transform = "translate3d(0, -100%, 0)";
+      }
       if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
       scrollTimerRef.current = setTimeout(() => {
-        setNavVisible(true);
+        if (isHiddenRef.current && navRef.current) {
+          isHiddenRef.current = false;
+          navRef.current.style.transform = "translate3d(0, 0, 0)";
+        }
       }, 300);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -66,9 +73,10 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-end md:justify-center gap-6 md:gap-8 px-6 py-3 md:py-1.5 bg-[#f5f3ff] transition-transform duration-300 ease-out"
+        ref={navRef}
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-end md:justify-center gap-6 md:gap-8 px-6 py-3 md:py-1.5 bg-[#f5f3ff] transition-transform duration-300 ease-out will-change-transform"
         style={{
-          transform: navVisible ? "translateY(0)" : "translateY(-100%)",
+          transform: "translate3d(0, 0, 0)",
         }}
       >
         {/* Desktop nav links */}

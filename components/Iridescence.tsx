@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 import { Renderer, Program, Mesh, Color, Triangle } from "ogl";
 
 const vertexShader = `
@@ -41,6 +40,10 @@ void main() {
 }
 `;
 
+// Smooth trigonometric color wave is visually identical at 512px while using
+// ~10-30x fewer fragment shader pixels than a full-width HiDPI square buffer.
+const MAX_CANVAS_SIZE = 512;
+
 export default function Iridescence({
   color = [0.5, 0.6, 0.8],
   speed = 1.0,
@@ -58,29 +61,27 @@ export default function Iridescence({
 }) {
   const ctnRef = useRef<HTMLDivElement>(null);
   const mousePos = useRef({ x: 0.5, y: 0.5 });
+  const r = color[0] ?? 0.5;
+  const g = color[1] ?? 0.6;
+  const b = color[2] ?? 0.8;
 
   useEffect(() => {
     if (!ctnRef.current) return;
     const ctn = ctnRef.current;
-    const renderer = new Renderer();
+    const renderer = new Renderer({ dpr: 1 });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 1);
 
     let program: InstanceType<typeof Program>;
 
     function resize() {
-      // Use the wider dimension as a square so the pattern isn't squished
-      const size = Math.max(ctn.offsetWidth, ctn.offsetHeight);
+      const rawSize = Math.max(ctn.offsetWidth, ctn.offsetHeight, 1);
+      const size = Math.min(rawSize, MAX_CANVAS_SIZE);
       renderer.setSize(size, size);
-      // Stretch the canvas to fill the container via CSS
       gl.canvas.style.width = "100%";
       gl.canvas.style.height = "100%";
       if (program) {
-        program.uniforms.uResolution.value = new Color(
-          size,
-          size,
-          1
-        );
+        program.uniforms.uResolution.value = new Color(size, size, 1);
       }
     }
     window.addEventListener("resize", resize, false);
@@ -92,7 +93,7 @@ export default function Iridescence({
       fragment: fragmentShader,
       uniforms: {
         uTime: { value: 0 },
-        uColor: { value: new Color(...color) },
+        uColor: { value: new Color(r, g, b) },
         uResolution: {
           value: new Color(
             gl.canvas.width,
@@ -109,17 +110,60 @@ export default function Iridescence({
     });
 
     const mesh = new Mesh(gl, { geometry, program });
-    let animateId: number;
-
-    function update(t: number) {
-      animateId = requestAnimationFrame(update);
-      program.uniforms.uTime.value = t * 0.001;
-      renderer.render({ scene: mesh });
-    }
-    animateId = requestAnimationFrame(update);
     ctn.appendChild(gl.canvas);
 
+    // Render one initial frame so it's never blank before entering view
+    renderer.render({ scene: mesh });
+
+    let animateId: number | null = null;
+    let isVisible = false;
+
+    function startLoop() {
+      if (animateId !== null || !isVisible || document.hidden) return;
+      animateId = requestAnimationFrame(update);
+    }
+
+    function stopLoop() {
+      if (animateId !== null) {
+        cancelAnimationFrame(animateId);
+        animateId = null;
+      }
+    }
+
+    function update(t: number) {
+      if (!isVisible || document.hidden) {
+        animateId = null;
+        return;
+      }
+      program.uniforms.uTime.value = t * 0.001;
+      renderer.render({ scene: mesh });
+      animateId = requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(ctn);
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     function handleMouseMove(e: MouseEvent) {
+      if (!isVisible) return;
       const rect = ctn.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = 1.0 - (e.clientY - rect.top) / rect.height;
@@ -128,7 +172,7 @@ export default function Iridescence({
       program.uniforms.uMouse.value[1] = y;
     }
     if (mouseReact) {
-      ctn.addEventListener("mousemove", handleMouseMove);
+      ctn.addEventListener("mousemove", handleMouseMove, { passive: true });
     }
 
     function handleMouseEnter() {
@@ -145,7 +189,9 @@ export default function Iridescence({
     }
 
     return () => {
-      cancelAnimationFrame(animateId);
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resize);
       if (mouseReact) {
         ctn.removeEventListener("mousemove", handleMouseMove);
@@ -159,7 +205,7 @@ export default function Iridescence({
       }
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [color, speed, amplitude, mouseReact]);
+  }, [r, g, b, speed, hoverSpeed, amplitude, mouseReact]);
 
   return <div ref={ctnRef} className={`w-full h-full ${className}`} />;
 }

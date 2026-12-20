@@ -2,6 +2,7 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 0 2rem;
+  contain: layout style paint;
 }
 
 .where-we-go-rows {
@@ -59,12 +60,16 @@
   animation: float 6s ease-in-out infinite;
 }
 
+.where-we-go-paused .logo-float {
+  animation-play-state: paused;
+}
+
 @keyframes float {
   0%, 100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translate3d(0, -5px, 0);
   }
 }
 

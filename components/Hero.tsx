@@ -29,26 +29,11 @@ const item = {
   },
 };
 
-const MOBILE_BREAKPOINT = 768;
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
-    setIsMobile(mql.matches);
-    const listener = () => setIsMobile(mql.matches);
-    mql.addEventListener("change", listener);
-    return () => mql.removeEventListener("change", listener);
-  }, []);
-  return isMobile;
-}
-
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const cubeContainerRef = useRef<HTMLDivElement>(null);
   const [exploreHovered, setExploreHovered] = useState(false);
   const [cubesInView, setCubesInView] = useState(true);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -72,40 +57,38 @@ export default function Hero() {
         aria-hidden
       />
 
-      {/* Full-screen grid of cubes — only render when in view */}
+      {/* Full-screen grid of cubes — stays mounted, pauses animation when off-screen */}
       <div
         ref={cubeContainerRef}
         className="absolute inset-0 z-0 h-full w-full opacity-50"
+        style={{ visibility: cubesInView ? "visible" : "hidden" }}
         aria-hidden
       >
-        {cubesInView && (
-          <Cubes
-            containerRef={cubeContainerRef}
-            className="h-full w-full"
-            gridSize={12}
-            maxAngle={45}
-            radius={6}
-            cellGap={2}
-            borderStyle="1px dotted #6d28d9"
-            faceColor="transparent"
-            rippleColor="#7c3aed"
-            rippleSpeed={1.5}
-            logoSrc="/logo.png"
-            autoAnimate
-            rippleOnClick
-          />
-        )}
+        <Cubes
+          containerRef={cubeContainerRef}
+          className="h-full w-full"
+          gridSize={12}
+          maxAngle={45}
+          radius={6}
+          cellGap={2}
+          borderStyle="1px dotted #6d28d9"
+          faceColor="transparent"
+          rippleColor="#7c3aed"
+          rippleSpeed={1.5}
+          logoSrc="/logo.png"
+          autoAnimate
+          rippleOnClick
+          paused={!cubesInView}
+        />
       </div>
 
-      {/* Gradient blur from bottom */}
+      {/* Smooth gradient fade from bottom (replaces expensive backdrop-filter blur) */}
       <div
         className="absolute bottom-0 left-0 right-0 z-[5] pointer-events-none overflow-hidden"
         style={{
           height: "75%",
-          backdropFilter: isMobile ? "blur(20px)" : "blur(60px)",
-          WebkitBackdropFilter: isMobile ? "blur(20px)" : "blur(60px)",
-          maskImage: "linear-gradient(to top, black, transparent)",
-          WebkitMaskImage: "linear-gradient(to top, black, transparent)",
+          background:
+            "linear-gradient(to top, #f5f3ff 0%, rgba(245, 243, 255, 0.92) 28%, rgba(245, 243, 255, 0.55) 60%, rgba(245, 243, 255, 0) 100%)",
         }}
         aria-hidden
       />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 import RollingText from "@/components/RollingText";
@@ -67,10 +68,13 @@ function CardContent({ card }: { card: (typeof CARDS)[number] }) {
           </span>
         </div>
         <div className="relative min-h-[200px] md:min-h-0">
-          <img
+          <Image
             src={card.image}
             alt={card.title}
-            className="absolute inset-0 w-full h-full object-cover grayscale"
+            fill
+            sizes="(max-width: 768px) 100vw, 512px"
+            decoding="async"
+            className="object-cover grayscale"
           />
           {/* Gradient blur fade from bottom */}
           <div

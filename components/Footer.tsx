@@ -6,6 +6,8 @@ const Iridescence = dynamic(() => import("@/components/Iridescence"), {
   ssr: false,
 });
 
+const IRIDESCENCE_COLOR = [0.5, 0.6, 0.8];
+
 export default function Footer() {
   return (
     <footer className="relative w-full bg-black text-white pt-20 pb-10 overflow-hidden">
@@ -26,7 +28,7 @@ export default function Footer() {
           }}
         >
           <Iridescence
-            color={[0.5, 0.6, 0.8]}
+            color={IRIDESCENCE_COLOR}
             mouseReact
             amplitude={0.5}
             speed={1}

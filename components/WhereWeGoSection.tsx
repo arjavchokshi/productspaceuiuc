@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import "./WhereWeGoSection.css";
 
@@ -65,6 +66,8 @@ function LogoBubble({ file, index }: { file: string; index: number }) {
         <img
           src={EXTERNAL_LOGO_URLS[file] ?? `/logos/${encodeURIComponent(file)}`}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="logo-img"
         />
       </div>
@@ -73,10 +76,27 @@ function LogoBubble({ file, index }: { file: string; index: number }) {
 }
 
 export default function WhereWeGoSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="where-we-go"
-      className="relative w-full bg-[#e5e3e0] py-10 md:py-14 overflow-hidden"
+      className={`relative w-full bg-[#e5e3e0] py-10 md:py-14 overflow-hidden ${
+        inView ? "" : "where-we-go-paused"
+      }`}
     >
       <div className="where-we-go-layout">
         {/* Text above everything */}
