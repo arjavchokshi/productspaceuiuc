@@ -73,8 +73,9 @@ export default function HackathonPage() {
             variants={fadeUp}
             className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mb-6"
           >
-            Our hackathon brings together product, design, and engineering for a
-            weekend of building and judging. Ship something real in 48 hours.
+            Open to anyone, with no Product Space membership required. Bring
+            together product, design, and engineering to ship something real in
+            one weekend.
           </motion.p>
           <motion.a
             variants={fadeUp}
@@ -159,8 +160,7 @@ export default function HackathonPage() {
             }}
             className="text-base md:text-lg text-black/70 leading-relaxed text-center max-w-2xl mx-auto mb-14"
           >
-            Form a team, pick a track, and build something that solves a real
-            problem — all in one weekend.
+            No prior experience needed. Pick a track and go from idea to demo.
           </motion.p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -168,17 +168,17 @@ export default function HackathonPage() {
               {
                 step: "01",
                 title: "Form Teams",
-                desc: "Find your crew or get matched. Cross-functional teams of 3–5 across product, design, and engineering.",
+                desc: "Bring your crew or get matched into a cross-functional team of 3–5 across product, design, and engineering.",
               },
               {
                 step: "02",
                 title: "Build",
-                desc: "48 hours of hacking with mentorship, workshops, and all the caffeine you need.",
+                desc: "Go from problem statement to working prototype with mentors, workshops, and all the caffeine you need.",
               },
               {
                 step: "03",
                 title: "Ship & Present",
-                desc: "Demo to judges from top companies. Win prizes and get your work in front of real decision-makers.",
+                desc: "Demo to industry judges, win prizes, and put your work in front of real decision-makers.",
               },
             ].map((card, i) => (
               <motion.div

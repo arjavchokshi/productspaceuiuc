@@ -1,7 +1,7 @@
 .where-we-go-layout {
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1rem;
   contain: layout style paint;
 }
 
@@ -9,22 +9,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .bubble-row {
   display: flex;
-  justify-content: space-evenly;
+  flex-wrap: wrap;
+  justify-content: center;
   width: 100%;
-  gap: 1rem;
+  gap: 0.625rem;
 }
 
 .bubble-row-offset {
-  padding: 0 5%;
+  padding: 0;
 }
 
 .where-we-go-center {
-  padding: 0 2rem 2.5rem;
+  padding: 0 1rem 2.5rem;
   text-align: center;
 }
 
@@ -37,6 +38,8 @@
 }
 
 .logo-cell {
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,6 +51,35 @@
     0 2px 8px rgba(0, 0, 0, 0.06),
     0 4px 16px rgba(0, 0, 0, 0.04);
   transition: box-shadow 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .where-we-go-layout {
+    padding: 0 2rem;
+  }
+
+  .where-we-go-rows {
+    gap: 1.25rem;
+  }
+
+  .bubble-row {
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    gap: 1rem;
+  }
+
+  .bubble-row-offset {
+    padding: 0 5%;
+  }
+
+  .where-we-go-center {
+    padding: 0 2rem 2.5rem;
+  }
+
+  .logo-cell {
+    width: 72px;
+    height: 72px;
+  }
 }
 
 .where-we-go-logo-wrap:hover .logo-cell {

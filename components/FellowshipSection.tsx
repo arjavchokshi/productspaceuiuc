@@ -65,7 +65,7 @@ export default function FellowshipSection() {
               }}
               className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-tight"
             >
-              The Next Generation of Product Leaders
+              Learn by Shipping Real Products
             </motion.h2>
             <motion.p
               variants={{
@@ -78,10 +78,9 @@ export default function FellowshipSection() {
               }}
               className="text-base md:text-lg text-black/70 leading-relaxed"
             >
-              We teach students the strategy, tradeoffs, and execution that
-              define great product work during fellowship. Then they put it
-              into practice through real client projects that prepare them
-              1:1 for a product job.
+              We teach the strategy, tradeoffs, and execution behind great
+              products, then put it into practice on real client work that
+              prepares students 1:1 for product roles.
             </motion.p>
             <motion.a
               href="/about"

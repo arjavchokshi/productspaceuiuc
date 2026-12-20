@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import RollingText from "@/components/RollingText";
 
@@ -130,6 +131,7 @@ function ClientCarousel() {
 
 export default function ProjectsPage() {
   const [ctaHovered, setCtaHovered] = useState(false);
+  const [clientCtaHovered, setClientCtaHovered] = useState(false);
 
   return (
     <>
@@ -161,28 +163,46 @@ export default function ProjectsPage() {
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mb-6"
+            className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mb-4"
           >
-            Our student teams partner with tech companies to tackle real-world
-            business challenges — from user research and product roadmapping to
-            go-to-market strategy and design.
+            Our student teams partner with startups and tech companies to solve
+            real product challenges, with 6-week engagements as fellows and
+            12-week engagements as active members.
           </motion.p>
-          <motion.a
+          <motion.p
             variants={fadeUp}
-            href="https://product-space-uiuc.kit.com/6fe917e91b"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-white/70 underline underline-offset-4 font-medium hover:text-white transition-colors"
-            onMouseEnter={() => setCtaHovered(true)}
-            onMouseLeave={() => setCtaHovered(false)}
+            className="text-sm md:text-base text-white/55 leading-relaxed max-w-2xl mb-6"
           >
-            <RollingText
-              text="Join Mailing List →"
-              animate={ctaHovered}
-              transition={{ duration: 0.12, delay: 0.02, ease: "easeOut" }}
-              className="inline-block"
-            />
-          </motion.a>
+            Students join project teams through the Product Space Fellowship.
+          </motion.p>
+          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-6">
+            <a
+              href="mailto:productspaceui@gmail.com?subject=Interested%20in%20Working%20With%20Product%20Space"
+              className="inline-block text-white underline underline-offset-4 font-medium hover:text-white/80 transition-colors"
+              onMouseEnter={() => setClientCtaHovered(true)}
+              onMouseLeave={() => setClientCtaHovered(false)}
+            >
+              <RollingText
+                text="Work With Us →"
+                animate={clientCtaHovered}
+                transition={{ duration: 0.12, delay: 0.02, ease: "easeOut" }}
+                className="inline-block"
+              />
+            </a>
+            <Link
+              href="/fellowship"
+              className="inline-block text-white/70 underline underline-offset-4 font-medium hover:text-white transition-colors"
+              onMouseEnter={() => setCtaHovered(true)}
+              onMouseLeave={() => setCtaHovered(false)}
+            >
+              <RollingText
+                text="Start with the Fellowship →"
+                animate={ctaHovered}
+                transition={{ duration: 0.12, delay: 0.02, ease: "easeOut" }}
+                className="inline-block"
+              />
+            </Link>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -211,8 +231,8 @@ export default function ProjectsPage() {
             }}
             className="text-base md:text-lg text-black/70 leading-relaxed text-center max-w-2xl mx-auto mb-10"
           >
-            End-to-end product work — from running user interviews to shaping
-            product strategy and building clear roadmaps.
+            From discovery to launch, our teams deliver work founders and
+            product teams can act on.
           </motion.p>
 
           <div className="space-y-0 divide-y divide-black/10">

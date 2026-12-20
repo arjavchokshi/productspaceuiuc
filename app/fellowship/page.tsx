@@ -10,35 +10,40 @@ const PILLARS = [
   {
     title: "Hands-On Experience",
     description:
-      "Work on team projects, tackling genuine product challenges. You'll leave with resume-ready experience and a story to share in interviews.",
+      "Apply product fundamentals directly to a 6-week client project with a real company. You'll leave with portfolio-ready work and real stories for interviews.",
   },
   {
     title: "Interview Preparation",
     description:
-      "Weekly mock interviews, case practice, and feedback sharpen your ability to think on your feet. By the end, you'll have the confidence and structure to ace PM interviews.",
+      "Weekly mock interviews, case practice, and feedback sharpen your ability to think on your feet and build the confidence to ace PM recruiting.",
   },
   {
     title: "Community & Growth",
     description:
-      "Join a supportive network of fellows, mentors, and alumni. From coffee chats and socials to career workshops, you'll gain friendships, mentorship, and connections that last beyond the semester.",
+      "Coffee chats, mentorship, socials, and career workshops with fellows, actives, and alumni across top tech companies.",
   },
 ];
 
 const FAQ = [
   {
-    question: "Who is the fellowship for?",
+    question: "Who can apply?",
     answer:
-      "The fellowship is open to students interested in product management — no prior experience required. We're looking for curious, motivated people who want to learn and grow.",
+      "Students of all majors and backgrounds, with no prior product experience required. We look for curiosity, initiative, and a willingness to learn.",
   },
   {
-    question: "What will I actually do as a fellow?",
+    question: "How do fellow and active projects differ?",
     answer:
-      "You'll attend weekly workshops, work on a real client project, and complete mock interviews and assignments to build PM skills. Along the way, you'll also take part in professional development and social activities.",
+      "As a fellow, you pair weekly product fundamentals workshops with a 6-week client project. Once you finish the fellowship, you become an active member and move on to 12-week client projects.",
   },
   {
-    question: "Where have past fellows gone after the program?",
+    question: "Can I do client projects without the fellowship?",
     answer:
-      "Our alumni have landed internships and full-time roles at Meta, Google, Microsoft, Apple, Amazon, and other top tech companies. The fellowship helps you stand out in recruiting with real experience and proven skills.",
+      "No. Completing the Product Space Fellowship is how you join the organization and unlock client projects. If you want to participate without joining, our annual Hackathon is open to anyone.",
+  },
+  {
+    question: "Where have past fellows gone?",
+    answer:
+      "Alumni have landed PM, PMM, and design internships and full-time roles at Meta, Google, Microsoft, Apple, Amazon, and fast-growing startups.",
   },
 ];
 
@@ -88,15 +93,14 @@ export default function FellowshipPage() {
             variants={fadeUp}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-4"
           >
-            PM Bootcamp
+            Product Space Fellowship
           </motion.h1>
           <motion.p
             variants={fadeUp}
             className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mb-6"
           >
-            Equipping students with the skills, experience, and confidence to
-            break into product management through workshops, team projects, and
-            mentorship.
+            How you join Product Space. Combine product fundamentals, a 6-week
+            client project, interview prep, and mentorship in one semester.
           </motion.p>
           <motion.a
             variants={fadeUp}
@@ -142,7 +146,8 @@ export default function FellowshipPage() {
             }}
             className="text-base md:text-lg text-black/70 leading-relaxed text-center max-w-2xl mx-auto mb-10"
           >
-            Three pillars that make the fellowship more than just a course.
+            More than a bootcamp: every fellow ships real client work before
+            advancing to 12-week active projects.
           </motion.p>
 
           <div className="space-y-0 divide-y divide-black/10">

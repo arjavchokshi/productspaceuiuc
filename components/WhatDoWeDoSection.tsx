@@ -9,26 +9,33 @@ import RollingText from "@/components/RollingText";
 
 const CARDS = [
   {
-    title: "Fellowship",
+    eyebrow: "How You Join",
+    title: "Product Space Fellowship",
+    linkLabel: "Fellowship",
     href: "/fellowship",
     description:
-      "Join our core program to learn product strategy, user research, and execution, then apply it to projects and careers in PM, PMM, and Product Design.",
+      "Learn product fundamentals, ship a 6-week client project, and build your skills through interview prep and mentorship.",
     image: "/logos/fellowship.jpeg",
     bg: "bg-violet-50",
   },
   {
-    title: "Projects",
+    eyebrow: "Active Members",
+    title: "Client Projects",
+    linkLabel: "Projects",
     href: "/projects",
     description:
-      "Ship real products with teams. Work on semester-long initiatives with companies and peers to build your portfolio and impact.",
+      "After the Fellowship, move on to 12-week client engagements, partnering with startups and tech companies to ship real product work.",
     image: "/logos/projects.JPG",
     bg: "bg-blue-50",
   },
   {
+    eyebrow: "Open to Anyone",
     title: "Hackathon",
-    href: "/hackathon",
+    linkLabel: "Hackathon",
+    href: "https://productspacehackathon.com",
+    external: true,
     description:
-      "Build and compete. Our hackathon brings together product, design, and engineering for a weekend of building and judging.",
+      "No membership required. Team up across product, design, and engineering for 48 hours of building and pitching to industry judges.",
     image: "/logos/hackathon.png",
     bg: "bg-amber-50",
   },
@@ -46,12 +53,18 @@ function CardContent({ card }: { card: (typeof CARDS)[number] }) {
   return (
     <Link
       href={card.href}
+      {...(card.external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
       className={`block ${card.bg} overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.16)] transition-shadow duration-300 border border-black/5 rounded-3xl`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 h-[20rem]">
-        <div className="p-8 md:p-10 flex flex-col justify-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 md:h-[22rem]">
+        <div className="p-6 md:p-10 flex flex-col justify-center">
+          <span className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-2">
+            {card.eyebrow}
+          </span>
           <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-black mb-3">
             {card.title}
           </h3>
@@ -60,14 +73,14 @@ function CardContent({ card }: { card: (typeof CARDS)[number] }) {
           </p>
           <span className="mt-4 inline-block text-violet-700 underline underline-offset-2 font-medium hover:text-violet-800 transition-colors">
             <RollingText
-              text={`Explore ${card.title} →`}
+              text={`Explore ${card.linkLabel} →`}
               animate={hovered}
               transition={{ duration: 0.12, delay: 0.02, ease: "easeOut" }}
               className="inline-block"
             />
           </span>
         </div>
-        <div className="relative min-h-[200px] md:min-h-0">
+        <div className="relative h-52 md:h-auto md:min-h-0">
           <Image
             src={card.image}
             alt={card.title}
@@ -116,8 +129,8 @@ export default function WhatDoWeDoSection() {
           }}
           className="text-base md:text-lg text-black/70 leading-relaxed text-center max-w-2xl mx-auto mb-12 md:mb-16"
         >
-          Three ways to get involved—each designed to sharpen a different edge of
-          product thinking.
+          Join the organization through our Fellowship, or jump into our open
+          Hackathon.
         </motion.p>
 
         <ScrollStack stickyTopVh={15}>

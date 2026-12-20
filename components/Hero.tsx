@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import RollingText from "@/components/RollingText";
 
 const Cubes = dynamic(() => import("@/components/Cubes"), {
   ssr: false,
@@ -32,7 +31,6 @@ const item = {
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const cubeContainerRef = useRef<HTMLDivElement>(null);
-  const [exploreHovered, setExploreHovered] = useState(false);
   const [cubesInView, setCubesInView] = useState(true);
 
   useEffect(() => {
@@ -125,7 +123,7 @@ export default function Hero() {
           </motion.p>
         </motion.div>
 
-        {/* Blurb + Explore: bottom left, aligned to page grid */}
+        {/* Blurb: bottom left, aligned to page grid */}
         <div className="absolute bottom-8 md:bottom-12 left-0 right-0 pointer-events-none">
         <motion.div
           variants={container}
@@ -140,30 +138,6 @@ export default function Hero() {
             A student-led initiative building the next generation of product
             leaders, designers, and builders at the University of Illinois.
           </motion.p>
-          <motion.span
-            variants={item}
-            className="purple-gradient-button group inline-block w-fit"
-            whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
-            <span className="blurred-border">
-              <a
-                href="#our-mission"
-                className="explore-inner focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-700/50 focus-visible:ring-offset-2"
-                onMouseEnter={() => setExploreHovered(true)}
-                onMouseLeave={() => setExploreHovered(false)}
-              >
-                <span className="explore-text">
-                  <RollingText
-                    text="Explore"
-                    animate={exploreHovered}
-                    transition={{ duration: 0.12, delay: 0.02, ease: "easeOut" }}
-                    className="inline-block"
-                  />
-                </span>
-              </a>
-            </span>
-          </motion.span>
         </motion.div>
         </div>
       </div>

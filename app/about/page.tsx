@@ -110,6 +110,30 @@ function ScrollFillWord({
   );
 }
 
+const SCROLL_FILL_PARAGRAPHS = [
+  {
+    text: "Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action.",
+    desktopClass: "text-4xl lg:text-5xl tracking-tight text-black leading-tight",
+    mobileClass: "text-2xl tracking-tight text-black leading-tight",
+    rangeStart: 0,
+    rangeEnd: 0.35,
+  },
+  {
+    text: "Product Space exists to build those people.",
+    desktopClass: "text-4xl lg:text-5xl tracking-tight text-black leading-tight",
+    mobileClass: "text-2xl tracking-tight text-black leading-tight",
+    rangeStart: 0.35,
+    rangeEnd: 0.55,
+  },
+  {
+    text: "Our mission is to cultivate the next generation of product leaders by teaching product strategy and giving students a place to practice product management, product marketing, and product design.",
+    desktopClass: "text-3xl tracking-tight text-black leading-snug",
+    mobileClass: "text-xl tracking-tight text-black leading-snug",
+    rangeStart: 0.55,
+    rangeEnd: 0.9,
+  },
+];
+
 function DesktopScrollFillSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -126,27 +150,16 @@ function DesktopScrollFillSection() {
     >
       <div className="sticky top-0 h-screen flex items-center">
         <div className="max-w-5xl mx-auto px-6 md:px-10 space-y-10">
-          <ScrollFillText
-            text="Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action."
-            className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
-            progress={scrollYProgress}
-            rangeStart={0}
-            rangeEnd={0.35}
-          />
-          <ScrollFillText
-            text="Product Space exists to build those people."
-            className="text-4xl lg:text-5xl tracking-tight text-black leading-tight"
-            progress={scrollYProgress}
-            rangeStart={0.35}
-            rangeEnd={0.55}
-          />
-          <ScrollFillText
-            text="Our mission is to cultivate the next generation of product leaders by teaching product strategy and giving students a place to practice product management, product marketing, and product design."
-            className="text-3xl tracking-tight text-black leading-snug"
-            progress={scrollYProgress}
-            rangeStart={0.55}
-            rangeEnd={0.9}
-          />
+          {SCROLL_FILL_PARAGRAPHS.map((p) => (
+            <ScrollFillText
+              key={p.rangeStart}
+              text={p.text}
+              className={p.desktopClass}
+              progress={scrollYProgress}
+              rangeStart={p.rangeStart}
+              rangeEnd={p.rangeEnd}
+            />
+          ))}
         </div>
       </div>
     </div>
@@ -181,27 +194,16 @@ function MobileScrollFillSection() {
 
   return (
     <div ref={ref} className="bg-[#e5e3e0] py-16 px-6 space-y-8">
-      <ScrollFillText
-        text="Products shape how people live. The best ones feel inevitable in hindsight. In reality, they come from hard choices, clear strategy, and people who can turn ambiguity into action."
-              className="text-2xl tracking-tight text-black leading-tight"
-        progress={scrollYProgress}
-        rangeStart={0}
-        rangeEnd={0.35}
-      />
-      <ScrollFillText
-        text="Product Space exists to build those people."
-        className="text-2xl tracking-tight text-black leading-tight"
-        progress={scrollYProgress}
-        rangeStart={0.35}
-        rangeEnd={0.55}
-      />
-      <ScrollFillText
-        text="Our mission is to cultivate the next generation of product leaders by teaching product strategy and giving students a place to practice product management, product marketing, and product design."
-              className="text-xl tracking-tight text-black leading-snug"
-        progress={scrollYProgress}
-        rangeStart={0.55}
-        rangeEnd={0.9}
-      />
+      {SCROLL_FILL_PARAGRAPHS.map((p) => (
+        <ScrollFillText
+          key={p.rangeStart}
+          text={p.text}
+          className={p.mobileClass}
+          progress={scrollYProgress}
+          rangeStart={p.rangeStart}
+          rangeEnd={p.rangeEnd}
+        />
+      ))}
     </div>
   );
 }
@@ -268,10 +270,10 @@ function WhyWeExistSection() {
               </RevealBlock>
               <RevealBlock delay={0.05}>
                 <p className="text-base md:text-lg text-black/70 leading-relaxed mb-4">
-                  Product Space started in August 2023. It began with a small
-                  group of students trying to break into product management.
-                  They looked around and saw the same problem. There was no
-                  campus community built for product people. So they built it.
+                  Product Space started in August 2023 with a small group of
+                  students trying to break into product management. Instead of
+                  waiting for a campus product community to exist, they built
+                  it themselves.
                 </p>
               </RevealBlock>
               <RevealBlock delay={0.05}>
@@ -296,11 +298,6 @@ function WhyWeExistSection() {
                   keeps pushing us forward.
                 </p>
               </RevealBlock>
-            </div>
-
-            {/* Mobile-only circle placeholder */}
-            <div className="md:hidden flex justify-center">
-              <div className="w-48 h-48 rounded-full bg-violet-700" />
             </div>
 
             {/* What we do */}
@@ -456,16 +453,16 @@ export default function AboutPage() {
               </RevealBlock>
             </div>
 
-            {/* Sticky image */}
-            <div className="hidden md:block relative">
-              <div className="sticky top-[25vh] overflow-hidden max-h-[50vh]">
+            {/* Sticky image on desktop, inline image on mobile */}
+            <div className="relative">
+              <div className="aspect-[4/3] md:aspect-auto rounded-2xl md:rounded-none md:sticky md:top-[25vh] overflow-hidden md:max-h-[50vh]">
                 <Image
                   src="/logos/hackathon.png"
                   alt="Product Space hackathon"
                   width={600}
                   height={800}
                   className="w-full h-full object-cover"
-                  sizes="50vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
             </div>

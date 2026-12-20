@@ -4,43 +4,47 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import "./WhereWeGoSection.css";
 
-const LOGO_FILES = [
-  "accenture.png",
-  "Apple_logo_black.svg",
-  "bcg.png",
-  "blackrock.png",
-  "cisco.png",
-  "ey.png",
-  "google.png",
-  "ibm.png",
-  "meta.png",
-  "microsoft.png",
-  "pwc.png",
-  "Rivian-Logo.png",
-  "robinhood.png",
-  "spacex.png",
-  "statefarm.png",
-  "synchrony.png",
-  "TikTok-Logomark&Wordmark-Vertical-Logo.wine.svg",
-  "uber.png",
-  "united.png",
-  "visa.png",
+const LOGOS = [
+  { file: "accenture.png", name: "Accenture" },
+  { file: "Apple_logo_black.svg", name: "Apple" },
+  { file: "bcg.png", name: "BCG" },
+  { file: "blackrock.png", name: "BlackRock" },
+  { file: "cisco.png", name: "Cisco" },
+  { file: "ey.png", name: "EY" },
+  { file: "google.png", name: "Google" },
+  { file: "ibm.png", name: "IBM" },
+  { file: "meta.png", name: "Meta" },
+  { file: "microsoft.png", name: "Microsoft" },
+  { file: "pwc.png", name: "PwC" },
+  { file: "Rivian-Logo.png", name: "Rivian" },
+  { file: "robinhood.png", name: "Robinhood" },
+  { file: "spacex.png", name: "SpaceX" },
+  { file: "statefarm.png", name: "State Farm" },
+  { file: "synchrony.png", name: "Synchrony" },
+  { file: "TikTok-Logomark&Wordmark-Vertical-Logo.wine.svg", name: "TikTok" },
+  { file: "uber.png", name: "Uber" },
+  { file: "united.png", name: "United Airlines" },
+  { file: "visa.png", name: "Visa" },
 ];
-
-const LOGO_SIZE = 72;
 
 const EXTERNAL_LOGO_URLS: Record<string, string> = {};
 
 // Staggered rows: alternating 5 and 4 per row
 const ROWS = [
-  LOGO_FILES.slice(0, 5),
-  LOGO_FILES.slice(5, 9),
-  LOGO_FILES.slice(9, 14),
-  LOGO_FILES.slice(14, 18),
-  LOGO_FILES.slice(18, 20),
+  LOGOS.slice(0, 5),
+  LOGOS.slice(5, 9),
+  LOGOS.slice(9, 14),
+  LOGOS.slice(14, 18),
+  LOGOS.slice(18, 20),
 ];
 
-function LogoBubble({ file, index }: { file: string; index: number }) {
+function LogoBubble({
+  logo,
+  index,
+}: {
+  logo: (typeof LOGOS)[number];
+  index: number;
+}) {
   return (
     <motion.div
       variants={{
@@ -57,15 +61,17 @@ function LogoBubble({ file, index }: { file: string; index: number }) {
     >
       <div
         className="logo-cell logo-float"
+        title={logo.name}
         style={{
-          width: LOGO_SIZE,
-          height: LOGO_SIZE,
           animationDelay: `${(index % 6) * 0.4}s`,
         }}
       >
         <img
-          src={EXTERNAL_LOGO_URLS[file] ?? `/logos/${encodeURIComponent(file)}`}
-          alt=""
+          src={
+            EXTERNAL_LOGO_URLS[logo.file] ??
+            `/logos/${encodeURIComponent(logo.file)}`
+          }
+          alt={logo.name}
           loading="lazy"
           decoding="async"
           className="logo-img"
@@ -139,8 +145,8 @@ export default function WhereWeGoSection() {
             for (let r = 0; r < ri; r++) idx += ROWS[r].length;
             return (
               <div key={ri} className={`bubble-row ${ri % 2 === 1 ? "bubble-row-offset" : ""}`}>
-                {row.map((file, ci) => (
-                  <LogoBubble key={file} file={file} index={idx + ci} />
+                {row.map((logo, ci) => (
+                  <LogoBubble key={logo.file} logo={logo} index={idx + ci} />
                 ))}
               </div>
             );

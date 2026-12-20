@@ -69,68 +69,6 @@ body {
   letter-spacing: -0.025em;
 }
 
-/*
- * ═══ SAVED: Original purple-only explore button ═══
- *
- * .purple-gradient-button { display: inline-block; border-radius: 9999px; }
- * .purple-gradient-button .blurred-border {
- *   display: block; border-radius: 9999px; padding: 4px;
- *   background: linear-gradient(175deg, rgba(255,255,255,0.6) 0%, rgba(253,244,255,0.35) 20%, rgba(243,232,255,0.3) 50%, rgba(237,233,254,0.12) 75%, transparent 100%);
- *   box-shadow: 0 0 0 1px rgba(255,255,255,0.55), 0 0 28px 3px rgba(255,255,255,0.4), 0 0 48px 0 rgba(243,232,255,0.2), 0 4px 12px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.12), 0 12px 40px rgba(0,0,0,0.08);
- * }
- * .purple-gradient-button .explore-inner {
- *   position: relative; display: block; border-radius: 9999px; padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 700; color: white; letter-spacing: -0.04em; overflow: hidden;
- *   background: radial-gradient(ellipse 35% 25% at 78% 28%, rgba(255,255,255,0.4) 0%, transparent 70%), radial-gradient(ellipse 85% 60% at 72% 22%, rgba(255,255,255,0.32) 0%, rgba(237,233,254,0.12) 35%, transparent 65%), radial-gradient(ellipse 70% 50% at 50% 95%, rgba(88,28,135,0.4) 0%, transparent 50%), radial-gradient(ellipse 65% 45% at 28% 82%, rgba(88,28,135,0.35) 0%, rgba(124,58,237,0.1) 40%, transparent 65%), radial-gradient(ellipse 45% 30% at 88% 38%, rgba(255,255,255,0.18) 0%, transparent 55%), linear-gradient(178deg, rgba(253,244,255,0.6) 0%, rgba(196,181,253,0.92) 22%, #8b5cf6 48%, #7c3aed 72%, #6d28d9 90%, #5b21b6 100%);
- *   background-size: 140% 140%; background-position: 50% 50%;
- *   box-shadow: 0 2px 8px rgba(88,28,135,0.22) inset, 0 0 24px rgba(124,58,237,0.4), 0 0 48px rgba(124,58,237,0.2);
- *   transition: all 0.3s ease, background-position 0.4s ease;
- * }
- * ═══ END SAVED ═══
- */
-
-/* Explore button: clean purple pill */
-.purple-gradient-button {
-  display: inline-block;
-  border-radius: 9999px;
-}
-
-.purple-gradient-button .blurred-border {
-  display: block;
-  border-radius: 9999px;
-}
-
-.purple-gradient-button .explore-inner {
-  display: block;
-  border-radius: 9999px;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: white;
-  letter-spacing: -0.02em;
-  background: #6d28d9;
-  transition: background 0.2s ease;
-}
-
-.purple-gradient-button .explore-text {
-  /* no filter */
-}
-
-.purple-gradient-button .explore-inner::before,
-.purple-gradient-button .explore-inner::after {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .purple-gradient-button .explore-inner {
-    font-size: 1.125rem;
-    padding: 0.75rem 1.5rem;
-  }
-}
-
-.purple-gradient-button:hover .explore-inner {
-  background: #5b21b6;
-}
-
 @keyframes client-marquee {
   0% {
     transform: translate3d(0, 0, 0);
